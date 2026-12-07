@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Written by `node tools/build.mjs --demo` from web/pages/index.html: change it there, not here. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hazeline: a rescue flight game. Play the first two missions free</title>
+<meta name="description" content="Pull the lost out of the haze, then go home. Hazeline is a first-person rescue flight game. Play the first two missions free in your browser. Coming to iPad and iPhone.">
+<meta name="theme-color" content="#030708">
+<link rel="icon" type="image/png" href="play/favicon.png"><link rel="apple-touch-icon" href="play/apple-touch-icon.png"><link rel="canonical" href="https://hazeline.thecullenstudios.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hazeline"><meta property="og:title" content="Hazeline: pull the lost out of the haze"><meta property="og:description" content="A first-person rescue flight game. Play the first two missions free in your browser, in the Modern look or 1985 mode."><meta property="og:url" content="https://hazeline.thecullenstudios.com/"><meta property="og:image" content="https://hazeline.thecullenstudios.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hazeline: pull the lost out of the haze"><meta name="twitter:description" content="A first-person rescue flight game. Free demo in your browser."><meta name="twitter:image" content="https://hazeline.thecullenstudios.com/share.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{color-scheme:dark;--bug:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2036%22%3E%3Cpath%20d%3D%22M26%2022C32%2018%2041%2017%2047.5%2019C49.5%2016%2053%2015%2055.6%2015.9C57.4%2016.6%2057.9%2017.9%2057.5%2019L76%2019.9L57.3%2021C55.6%2022.7%2052.6%2023.6%2049.8%2023.2C43.5%2026.2%2033.5%2026.2%2026%2023.6ZM35%2020.2L29.5%2016L33.5%2015L26.5%2011.2L31.5%2011L24.5%206.2L29.5%206.8L23%200.5C37%204.5%2043.5%2011%2045.5%2019.8ZM1.5%2024.4L30%2022.4L30%2023.8L1.5%2025.4ZM4%2027.8L30%2023.4L30%2024.8L4%2028.8Z%22%2F%3E%3C%2Fsvg%3E");--abyss:#030708;--hull:#14181f;--hull-hi:#262d38;--ink:#d9e2e8;--dim:#7d8a96;--amber:#ffb347;--cyan:#58e6d9;--alert:#ff4d3d;--violet:#b06bff;--haze-deep:#2e6f70;
+--font-disp:"Michroma",system-ui,sans-serif;--font-label:"Inter",system-ui,sans-serif;--font-data:"Share Tech Mono",ui-monospace,monospace;--font-retro:"Silkscreen","Courier New",monospace}
+*{box-sizing:border-box}
+html{background:var(--abyss)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(46,111,112,.28),rgba(3,7,8,0) 70%),var(--abyss);color:var(--ink);font:400 17px/1.65 var(--font-label);
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--amber)}a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber);color:var(--abyss)}
+main{max-width:1040px;margin:0 auto;padding:0 20px 56px}
+.wm{position:relative;display:inline-block;margin:0;padding-left:.3em;font:400 clamp(32px,8.4vw,88px)/1.1 var(--font-disp);letter-spacing:.3em;white-space:nowrap;
+background:linear-gradient(180deg,var(--ink) 0 49%,var(--amber) 51% 84%,rgba(88,230,217,.6) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,179,71,.25))}
+.wmw{position:relative;display:inline-block}
+.wmw i{position:absolute;left:-6%;right:-6%;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--cyan) 14%,var(--cyan) 86%,transparent);box-shadow:0 0 14px var(--cyan)}
+.heron{display:block;width:clamp(70px,11vw,120px);height:auto;fill:var(--ink);filter:drop-shadow(0 0 8px rgba(217,226,232,.35));margin:0 auto 6px}
+.kick{font:400 12px/1.4 var(--font-data);letter-spacing:.3em;text-transform:uppercase;color:var(--cyan)}
+h2{margin:0 0 12px;padding-bottom:10px;font:400 clamp(15px,2.4vw,20px)/1.3 var(--font-disp);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--cyan);box-shadow:0 1px 0 rgba(88,230,217,.15)}
+h2::before{content:"";display:inline-block;width:2.1em;height:.95em;margin-right:.7em;vertical-align:-.08em;background:var(--amber);-webkit-mask:var(--bug) center/contain no-repeat;mask:var(--bug) center/contain no-repeat}
+p{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;text-decoration:none;cursor:pointer;font:400 14px/1.2 var(--font-data);letter-spacing:.26em;text-transform:uppercase;text-align:center;
+color:var(--amber);background:rgba(3,7,8,.5);border:1px solid var(--amber);border-radius:2px}
+.btn:hover,.btn:focus-visible{background:var(--amber);color:var(--abyss)}
+.btn.pri{background:var(--amber);color:var(--abyss);box-shadow:0 0 26px rgba(255,179,71,.28)}
+.btn.pri:hover,.btn.pri:focus-visible{background:var(--ink);border-color:var(--ink)}
+.btn.alt{color:var(--ink);border-color:rgba(88,230,217,.7)}
+.btn.alt:hover,.btn.alt:focus-visible{background:var(--cyan);color:var(--abyss);border-color:var(--cyan)}
+.chip{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;font:400 13px/1.2 var(--font-data);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);border:1px dashed rgba(88,230,217,.6);border-radius:2px}
+.card{background:rgba(3,7,8,.72);border:1px solid rgba(88,230,217,.4);border-left:3px solid var(--cyan);padding:22px 22px 24px}
+footer{max-width:1040px;margin:0 auto;padding:10px 20px 44px;text-align:center;font:400 12px/1.8 var(--font-data);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(88,230,217,.5)}footer a:hover{color:var(--amber)}
+footer img{display:block;width:130px;height:auto;margin:22px auto 8px;opacity:.9}
+.nf{max-width:560px;margin:0 auto}
+.nf .nk{margin:-22px -22px 14px;padding:9px 22px 8px;background:rgba(255,179,71,.12);border-bottom:1px solid rgba(255,179,71,.5);font:400 12px/1.2 var(--font-data);letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+.nf h2{border:0;box-shadow:none;padding:0;margin:0 0 8px;font-size:clamp(16px,3.4vw,22px);letter-spacing:.14em;color:var(--ink)}.nf h2::before{display:none}
+.nf p{font-size:15px}
+.nf .r{display:flex;gap:10px}
+.nf input[type=email]{flex:1;min-width:0;min-height:50px;padding:0 14px;font:400 16px/1 var(--font-data);letter-spacing:.06em;color:var(--ink);background:rgba(3,7,8,.8);border:1px solid var(--cyan);border-radius:2px}
+.nf input[type=email]::placeholder{color:var(--dim);opacity:1}
+.nf input[type=email]:focus{outline:none;box-shadow:0 0 14px rgba(88,230,217,.5)}
+.nf button{flex:0 0 auto;min-height:50px;padding:0 20px;cursor:pointer;font:400 13px/1 var(--font-data);letter-spacing:.24em;text-transform:uppercase;color:var(--abyss);background:var(--amber);border:1px solid var(--amber);border-radius:2px;white-space:nowrap}
+.nf button:hover,.nf button:focus-visible{background:var(--ink);border-color:var(--ink)}
+.nf .msg{margin:10px 0 0;font:400 12px/1.5 var(--font-data);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}.nf .msg.bad{color:var(--amber)}.nf .msg:empty{display:none}
+.nf .small{margin:10px 0 0;font-size:12px;color:var(--dim)}
+.nf[hidden]{display:none}
+.hp{position:absolute;left:-9999px}
+@media (max-width:520px){.nf .r{flex-direction:column}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.btn .ico{flex:none}
+.hz-sh-note{margin-top:8px;font:400 12px/1.5 var(--font-data);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);text-align:center}
+.hz-sh-note:empty{display:none}
+.hz-sh-link{width:min(360px,100%);min-height:44px;padding:0 10px;font:400 13px/1 var(--font-data);color:var(--ink);background:var(--abyss);border:1px solid var(--cyan);border-radius:2px}
+.shw{display:inline-block;text-align:center}
+footer .shf{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;border-bottom:1px solid rgba(88,230,217,.5);padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);cursor:pointer}footer .shf:hover{color:var(--amber)}
+
+.hero{text-align:center;padding:46px 0 22px}
+.tag{margin:18px 0 0;font:400 clamp(11px,1.6vw,16px)/1.4 var(--font-data);letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.lede{max-width:640px;margin:18px auto 0;font-size:18px;color:var(--ink);opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:26px 0 8px}
+.note{text-align:center;font:400 12px/1.6 var(--font-data);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:8px 0 0}
+.shot{display:block;width:100%;height:auto;border:1px solid rgba(88,230,217,.35);background:var(--hull)}
+.shot.hero-img{margin-top:22px}
+section{margin-top:46px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 34px}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:16px}
+.steps li::before{content:counter(s);flex:none;width:1.4em;text-align:right;font-family:var(--font-data);color:var(--amber)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 34px;align-items:start}
+figure{margin:0}figcaption{margin-top:8px;font:400 11px/1.5 var(--font-data);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}figcaption b{display:block;font-weight:400;font-size:13px;color:var(--amber)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:6px 0 0}
+.tier{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border:1px solid rgba(217,226,232,.25);background:rgba(3,7,8,.6)}
+.tier.hot{border-color:var(--amber);background:rgba(255,179,71,.06)}
+.tier .k{font:400 11px/1.4 var(--font-data);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.tier b{font:400 15px/1.3 var(--font-disp);letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.tier p{margin:4px 0 12px;font-size:15px;flex:1}
+.tier .btn{min-height:46px;font-size:12px}
+.nf{margin:34px auto 0}
+.demo-has{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.demo-has li{padding:6px 12px 5px;font:400 11px/1 var(--font-data);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(88,230,217,.5)}
+@media (max-width:560px){.hero{padding-top:30px}}
+</style></head><body><main>
+<div class="hero">
+<svg class="heron" viewBox="0 0 80 36" aria-hidden="true"><path d="M26 22C32 18 41 17 47.5 19C49.5 16 53 15 55.6 15.9C57.4 16.6 57.9 17.9 57.5 19L76 19.9L57.3 21C55.6 22.7 52.6 23.6 49.8 23.2C43.5 26.2 33.5 26.2 26 23.6ZM35 20.2L29.5 16L33.5 15L26.5 11.2L31.5 11L24.5 6.2L29.5 6.8L23 0.5C37 4.5 43.5 11 45.5 19.8ZM1.5 24.4L30 22.4L30 23.8L1.5 25.4ZM4 27.8L30 23.4L30 24.8L4 28.8Z"/></svg>
+<div class="wmw"><h1 class="wm" aria-label="Hazeline">HAZELINE</h1><i></i></div>
+<p class="tag">Pull the lost out of the haze. Then go home.</p>
+<p class="lede">A first-person rescue flight game. Fly the Heron by scanner through the haze, land beside a dying signal, and decide who gets through the airlock.</p>
+<div class="btns"><a class="btn pri" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="hero">Play free in your browser</a><span class="chip">Coming to iPad and iPhone</span><span class="shw"><button type="button" class="btn alt" data-hz-share="landing"><svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 10V1.6M4.9 4.6L8 1.4l3.1 3.2M3 7.4v6.2h10V7.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Share Hazeline</button></span></div>
+<p class="note">Free web demo: the first two missions. Nothing to install. Desktop, iPad and phone, landscape.</p>
+</div>
+<a href="play/" aria-label="Play the free demo" data-umami-event="play_demo_clicked" data-umami-event-from="picture"><img class="shot hero-img" src="img/hero.webp" alt="From the Heron cockpit: rough ground ahead, a beacon beam on the ridge and the scanner reading 800 metres" width="1000" height="625"></a>
+
+<form id="notify" class="nf card" hidden method="post" novalidate><div class="nk">Coming to iPad and iPhone</div><h2>Tell me when it launches</h2><p>The rest of the campaign is on its way. Launch news and new games from Cullen Studios.</p><div class="r"><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email address" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Tell me</button></div><p class="msg" id="nmsg" role="status"></p><p class="small">Game news by email, through Kit. Unsubscribe any time. Please do not use this if you are under 16.</p></form>
+
+<section><h2>How a rescue goes</h2>
+<ol class="steps"><li>Follow the scanner to a beacon</li><li>Land on flat ground nearby</li><li>Shut the engines down</li><li>Wait for the pilot to knock</li><li>Open the airlock before air runs out</li><li>Close the airlock, engines on, lift off</li></ol>
+<p style="margin-top:16px">Meet the quota, boost to orbit and dock with the carrier Lantern. Guns on the ridges keep hunting you while you sit cold on the ground, so pick where you land.</p></section>
+
+<section><h2>Not every suit is a pilot</h2>
+<div class="two"><div><p>Some of the lost are Husks: dead suits with something else inside. A real pilot blinks their chest lamp and knocks in quick threes. A Husk burns its lamp steady and thuds slow.</p><p>If it looks wrong, keep the airlock shut and restart the engines to burn it off. Open the door to a Husk and it breaks the windshield.</p><p>Every few missions the Husks learn a new trick, and you learn a new check to catch them.</p></div>
+<figure><img class="shot" loading="lazy" src="img/husk.webp" alt="A suited figure running toward the Heron across open ground, the beacon beam rising behind" width="1000" height="625"><figcaption><b>Read before you open</b>Lamp, knock, breath, suit number, gait</figcaption></figure></div></section>
+
+<section><h2>Two looks, one game</h2>
+<p>Modern is the Haze Horizon flight deck. 1985 mode is a full restyle at 320 by 200 in a fixed 16-colour palette with pixel type and stepped motion, not a filter on top. Both are open in the free demo.</p>
+<div class="two"><figure><img class="shot" loading="lazy" src="img/look-modern.webp" alt="Modern look: a pilot in a white suit runs toward the landed Heron across open ground, suit-air bar below" width="1000" height="625"><figcaption><b>Modern</b>The Haze Horizon flight deck</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/look-1985.webp" alt="1985 mode: the same scene in chunky pixels and a 16-colour palette, the pilot a few flat-coloured blocks" width="1000" height="625"><figcaption><b>1985 mode</b>Pixels, flat fills, stepped motion</figcaption></figure></div></section>
+
+<section><h2>What is in the demo</h2>
+<ul class="demo-has"><li>Mission 01 · Low Ceiling</li><li>Mission 02 · Cold Ridge</li><li>Modern and 1985 mode</li><li>Rescue Log</li></ul>
+<p style="margin-top:16px">The full campaign is ten missions, with endless Extra sorties after it. Hazeline is coming to iPad and iPhone.</p>
+
+<div class="btns" style="margin-top:26px"><a class="btn pri" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="offer">Play free in your browser</a></div></section>
+</main>
+<footer><a href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="footer">Play the demo</a> · <span class="shw"><button type="button" class="shf" data-hz-share="landing"><svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 10V1.6M4.9 4.6L8 1.4l3.1 3.2M3 7.4v6.2h10V7.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Share</button></span> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a><img src="img/cullen-studios.png" alt="Cullen Studios" width="130" height="74">&copy; Cullen Studios</footer>
+<script src="config.js"></script>
+<script src="stack.js"></script>
+<script src="share.js"></script>
+<script>if(window.HzShare)HzShare.config(window.SITE).bind();</script>
+<script>
+(function(){var S=window.SITE||{},K=window.DemoStack;
+/* a tagged link (utm_...) keeps its tags when the visitor goes on to the demo */
+var q=(location.search.match(/[?&]utm_(source|medium|campaign)=[^&#]*/g)||[]).map(function(x){return x.slice(1)}).join('&');
+if(q)[].forEach.call(document.querySelectorAll('a[href="play/"]'),function(a){a.setAttribute('href','play/?'+q)});
+if(!K)return;
+/* the shared stack (stack.js): cookieless counts, and the email form if a Kit form is set. Each piece is off while its setting in config.js is empty. */
+K.config(S).start({visits:false});
+var f=document.getElementById('notify');if(!K.kitOn())return;f.hidden=false;
+f.email.addEventListener('focus',function(){if(!f.seen){f.seen=1;K.track('notify_me_clicked',{from:'landing'})}});
+f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('nmsg'),v=f.email.value.trim();m.className='msg';
+if(!K.validEmail(v)){m.textContent='That email does not look right.';m.className='msg bad';return}
+if(f.website.value){m.textContent='Thanks, noted.';return}
+m.textContent='Sending...';
+K.kitSubmit(v).then(function(){m.textContent='Signal sent. Check your email: there may be a link to confirm.';f.email.value=''},function(){m.textContent='Could not send that just now. Try again later.';m.className='msg bad'})})})();
+</script></body></html>
